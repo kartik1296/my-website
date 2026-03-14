@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEMMORA By Kainat - Handcrafted Jewelry Store</title>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/react.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/react-dom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Helvetica Neue',sans-serif; background:#ffffff; color:#000000; }
+        a { color:inherit; text-decoration:none; }
+        button { font-family:inherit; }
+        input { font-family:inherit; }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+function FemmoraWebsite() {
+    const [cart, setCart] = useState([]);
+    const [wishlist, setWishlist] = useState([]);
+    const [activeSection, setActiveSection] = useState('home');
+
+    const products = {
+        korean: {
+            name: 'Korean Jewellery',
+            description: 'Contemporary designs inspired by Korean minimalism',
+            items: [
+                { id:1, name:'The Bow Girl', price:199, category:'Earrings', description:'Delicate bow-shaped studs with intricate detailing', material:'18K Gold Plated', rating:4.8, reviews:24 },
+                { id:2, name:'Chunky Queen', price:189, category:'Earrings', description:'Bold, statement earrings with geometric appeal', material:'18K Gold Plated', rating:4.9, reviews:31 },
+                { id:3, name:'Star Fish', price:210, category:'Earrings', description:'Ocean-inspired design with starfish motif', material:'18K Gold Plated', rating:4.7, reviews:18 },
+                { id:4, name:'Fandrops', price:289, category:'Earrings', description:'Fan-shaped drops with elegant curves', material:'18K Gold Plated', rating:4.9, reviews:27 },
+                { id:5, name:'Leaf Studs', price:299, category:'Earrings', description:'Nature-inspired leaf design with fine details', material:'18K Gold Plated', rating:5.0, reviews:35 }
+            ]
+        }
+    };
+
+    const toggleCart = (product) => {
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+            setCart(cart.filter(item => item.id !== product.id));
+        } else {
+            setCart([...cart, product]);
+        }
+    };
+
+    const cartTotal = cart.reduce((sum,item)=>sum+item.price,0);
+
+    return (
+        <div style={{minHeight:'100vh'}}>
+
+            <header style={{borderBottom:'1px solid #eee',padding:'1rem 2rem'}}>
+                <h1 style={{letterSpacing:'2px'}}>FEMMORA</h1>
+                <p style={{fontSize:'12px',color:'#777'}}>By Kainat</p>
+            </header>
+
+            <section style={{padding:'3rem',textAlign:'center'}}>
+                <h2>Elegance in every detail</h2>
+                <p>Handcrafted jewelry pieces designed for the modern woman.</p>
+            </section>
+
+            <section style={{padding:'2rem'}}>
+                <h3>Korean Jewellery</h3>
+
+                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(200px,1fr))',gap:'1rem'}}>
+
+                    {products.korean.items.map(product => (
+                        <div key={product.id} style={{border:'1px solid #eee',padding:'1rem',borderRadius:'10px'}}>
+
+                            <h4>{product.name}</h4>
+                            <p style={{fontSize:'12px',color:'#666'}}>{product.description}</p>
+                            <p style={{color:'#d4af37'}}>₹{product.price}</p>
+
+                            <button onClick={()=>toggleCart(product)} style={{padding:'6px 12px'}}>
+                                Add to cart
+                            </button>
+
+                        </div>
+                    ))}
+
+                </div>
+            </section>
+
+            <section style={{padding:'2rem'}}>
+                <h3>Your Cart</h3>
+                {cart.map(item=>(
+                    <p key={item.id}>{item.name} - ₹{item.price}</p>
+                ))}
+
+                <p>Total: ₹{cartTotal}</p>
+            </section>
+
+        </div>
+    );
+}
+
+ReactDOM.render(<FemmoraWebsite />, document.getElementById('root'));
+</script>
+
+</body>
+</html>
